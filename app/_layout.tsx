@@ -43,14 +43,14 @@ export default function RootLayout() {
         <StatusBar style={isDarkColorScheme ? 'light' : 'dark'} />
         <Drawer
           screenOptions={{
-            headerTitle: 'Medio Ambiente',
+            headerTitle: 'Medio Ambiente RD',
             headerLeft: () => <ShieldCheck className="text-primary ml-4" />,
             headerRight: () => <MenuButton />
           }}
         >
           <Drawer.Screen name="index" options={{ title: 'Inicio' }} />
           <Drawer.Screen name="(auth)/login" options={{ title: 'Iniciar Sesión' }} />
-          <Drawer.Screen name="(menu)/noticias" options={{ title: 'Noticias Ambientales' }} />
+          <Drawer.Screen name="(menu)/noticias/index" options={{ title: 'Noticias Ambientales' }} />
           <Drawer.Screen name="(menu)/equipo" options={{ title: 'Equipo' }} />
           <Drawer.Screen name="(menu)/nosotros" options={{ title: 'Sobre nosotros' }} />
           <Drawer.Screen name="(menu)/acerca" options={{ title: 'Acerca de' }} />
@@ -86,6 +86,14 @@ export default function RootLayout() {
           />
           <Drawer.Screen
             name="(screens)/area-protegida/[id]"
+            options={{ drawerItemStyle: { display: 'none' } }}
+          />
+          <Drawer.Screen
+            name="(menu)/noticias/[id]"
+            options={{ drawerItemStyle: { display: 'none' } }}
+          />
+          <Drawer.Screen
+            name="(screens)/area-protegida/mapa"
             options={{ drawerItemStyle: { display: 'none' } }}
           />
           <Drawer.Screen name="+not-found" options={{ drawerItemStyle: { display: 'none' } }} />

@@ -5,50 +5,41 @@ import { NewCarousel } from '@/components/Carousel'
 import { Link } from 'expo-router'
 import { ChevronRight } from '@/lib/icons/ChevronRight'
 import { Button } from '@/components/ui/button'
+import { API_URL } from '@/lib/constants'
 
-const ProtectedAreas = [
-  {
-    id: '000001',
-    nombre: 'Parque Nacional Los Haitises',
-    tipo: 'parque_nacional',
-    descripcion:
-      'Uno de los parques nacionales más importantes del país, caracterizado por sus mogotes y su rica biodiversidad.',
-    ubicacion: 'Samaná, Monte Plata y Hato Mayor',
-    superficie: '1,600 km²',
-    imagen: 'https://ejemplo.com/haitises.jpg',
-    latitud: 19.0667,
-    longitud: -69.5,
-    fecha_creacion: '2025-01-15 10:00:00'
-  },
-  {
-    id: '000002',
-    nombre: 'Reserva Científica Ébano Verde',
-    tipo: 'reserva_cientifica',
-    descripcion:
-      'Protege bosques nublados y especies endémicas como el ébano verde, árbol emblemático en peligro de extinción.',
-    ubicacion: 'Cordillera Central, La Vega',
-    superficie: '23.1 km²',
-    imagen: 'https://ejemplo.com/ebano-verde.jpg',
-    latitud: 19.05,
-    longitud: -70.5167,
-    fecha_creacion: '2025-01-15 10:00:00'
-  },
-  {
-    id: '000003',
-    nombre: 'Santuario de Mamíferos Marinos Bancos de la Plata y Navidad',
-    tipo: 'santuario_marino',
-    descripcion:
-      'Área de reproducción de ballenas jorobadas, donde miles de estos cetáceos llegan cada año entre diciembre y marzo.',
-    ubicacion: 'Océano Atlántico Norte',
-    superficie: '19,438 km²',
-    imagen: 'https://ejemplo.com/santuario-ballenas.jpg',
-    latitud: 20,
-    longitud: -69.5,
-    fecha_creacion: '2025-01-15 10:00:00'
-  }
-]
+type ProtectedArea = {
+  id: string
+  nombre: string
+  tipo: string
+  descripcion: string
+  ubicacion: string
+  superficie: string
+  imagen: string
+  latitud: number
+  longitud: number
+  fecha_creacion: string
+}
 
 export default function Screen() {
+  const [protectedAreas, setProtectedAreas] = React.useState<ProtectedArea[]>([])
+  const [loading, setLoading] = React.useState(true)
+
+  React.useEffect(() => {
+    async function fetchProtectedAreas() {
+      try {
+        const response = await fetch(`${API_URL}/areas_protegidas`)
+        const data = await response.json()
+        setProtectedAreas(data)
+      } catch (error) {
+        console.error('Error fetching protected areas:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchProtectedAreas()
+  }, [])
+
   return (
     <ScrollView className=" flex-1 flex-col gap-5 p-6 bg-secondary/30">
       <NewCarousel />
@@ -60,20 +51,11 @@ export default function Screen() {
           </Text>
         </View>
         <View className="flex flex-col gap-4">
-          {ProtectedAreas.slice(0, 3).map(area => {
+          {protectedAreas.slice(0, 3).map(area => {
             return (
-              <Link
-                key={area.id}
-                href={{
-                  pathname: '/area-protegida/[id]',
-                  params: { id: area.id }
-                }}
-                asChild
-              >
-                <Button variant="outline" className=" text-left">
-                  <Text>{area.nombre}</Text>
-                </Button>
-              </Link>
+              <Button key={area.id} variant="outline" className=" text-left">
+                <Text>{area.nombre}</Text>
+              </Button>
             )
           })}
           <Link href="/area-protegida" asChild>
