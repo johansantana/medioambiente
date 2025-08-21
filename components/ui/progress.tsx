@@ -1,14 +1,14 @@
-import * as ProgressPrimitive from '@rn-primitives/progress';
-import * as React from 'react';
-import { Platform, View } from 'react-native';
+import * as ProgressPrimitive from '@rn-primitives/progress'
+import * as React from 'react'
+import { Platform, View } from 'react-native'
 import Animated, {
   Extrapolation,
   interpolate,
   useAnimatedStyle,
   useDerivedValue,
-  withSpring,
-} from 'react-native-reanimated';
-import { cn } from '~/lib/utils';
+  withSpring
+} from 'react-native-reanimated'
+import { cn } from '@/lib/utils'
 
 function Progress({
   className,
@@ -16,8 +16,8 @@ function Progress({
   indicatorClassName,
   ...props
 }: ProgressPrimitive.RootProps & {
-  ref?: React.RefObject<ProgressPrimitive.RootRef>;
-  indicatorClassName?: string;
+  ref?: React.RefObject<ProgressPrimitive.RootRef>
+  indicatorClassName?: string
 }) {
   return (
     <ProgressPrimitive.Root
@@ -26,22 +26,22 @@ function Progress({
     >
       <Indicator value={value} className={indicatorClassName} />
     </ProgressPrimitive.Root>
-  );
+  )
 }
 
-export { Progress };
+export { Progress }
 
 function Indicator({ value, className }: { value: number | undefined | null; className?: string }) {
-  const progress = useDerivedValue(() => value ?? 0);
+  const progress = useDerivedValue(() => value ?? 0)
 
   const indicator = useAnimatedStyle(() => {
     return {
       width: withSpring(
         `${interpolate(progress.value, [0, 100], [1, 100], Extrapolation.CLAMP)}%`,
         { overshootClamping: true }
-      ),
-    };
-  });
+      )
+    }
+  })
 
   if (Platform.OS === 'web') {
     return (
@@ -51,12 +51,12 @@ function Indicator({ value, className }: { value: number | undefined | null; cla
       >
         <ProgressPrimitive.Indicator className={cn('h-full w-full', className)} />
       </View>
-    );
+    )
   }
 
   return (
     <ProgressPrimitive.Indicator asChild>
       <Animated.View style={indicator} className={cn('h-full bg-foreground', className)} />
     </ProgressPrimitive.Indicator>
-  );
+  )
 }

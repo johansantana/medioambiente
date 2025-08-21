@@ -1,13 +1,13 @@
-import * as TooltipPrimitive from '@rn-primitives/tooltip';
-import * as React from 'react';
-import { Platform, StyleSheet } from 'react-native';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import { TextClassContext } from '~/components/ui/text';
-import { cn } from '~/lib/utils';
+import * as TooltipPrimitive from '@rn-primitives/tooltip'
+import * as React from 'react'
+import { Platform, StyleSheet } from 'react-native'
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
+import { TextClassContext } from '@/components/ui/text'
+import { cn } from '@/lib/utils'
 
-const Tooltip = TooltipPrimitive.Root;
+const Tooltip = TooltipPrimitive.Root
 
-const TooltipTrigger = TooltipPrimitive.Trigger;
+const TooltipTrigger = TooltipPrimitive.Trigger
 
 function TooltipContent({
   className,
@@ -15,8 +15,8 @@ function TooltipContent({
   portalHost,
   ...props
 }: TooltipPrimitive.ContentProps & {
-  ref?: React.RefObject<TooltipPrimitive.ContentRef>;
-  portalHost?: string;
+  ref?: React.RefObject<TooltipPrimitive.ContentRef>
+  portalHost?: string
 }) {
   return (
     <TooltipPrimitive.Portal hostName={portalHost}>
@@ -25,7 +25,7 @@ function TooltipContent({
           entering={Platform.select({ web: undefined, default: FadeIn })}
           exiting={Platform.select({ web: undefined, default: FadeOut })}
         >
-          <TextClassContext.Provider value='text-sm native:text-base text-popover-foreground'>
+          <TextClassContext.Provider value="text-sm native:text-base text-popover-foreground">
             <TooltipPrimitive.Content
               sideOffset={sideOffset}
               className={cn(
@@ -38,7 +38,7 @@ function TooltipContent({
         </Animated.View>
       </TooltipPrimitive.Overlay>
     </TooltipPrimitive.Portal>
-  );
+  )
 }
 
-export { Tooltip, TooltipContent, TooltipTrigger };
+export { Tooltip, TooltipContent, TooltipTrigger }
