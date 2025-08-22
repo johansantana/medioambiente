@@ -24,19 +24,22 @@ const data = [
     description: 'Protejamos nuestras especies endémicas.'
   }
 ]
+
 const width = Dimensions.get('window').width
 
 export function NewCarousel() {
   const ref = React.useRef<ICarouselInstance>(null)
-  const progress = useSharedValue<number>(0)
+  const progress = useSharedValue(0)
+  const [currentIndex, setCurrentIndex] = React.useState(0)
+
+  const onProgressChange = (offsetProgress: number, absoluteProgress: number) => {
+    progress.value = offsetProgress
+    setCurrentIndex(Math.round(absoluteProgress))
+  }
 
   const onPressPagination = (index: number) => {
     ref.current?.scrollTo({
-      /**
-       * Calculate the difference between the current index and the target index
-       * to ensure that the carousel scrolls to the nearest index
-       */
-      count: index - progress.value,
+      count: index - currentIndex,
       animated: true
     })
   }
@@ -48,17 +51,13 @@ export function NewCarousel() {
         width={width - 40}
         height={width * 0.75}
         data={data}
-        onProgressChange={progress}
-        autoPlay={true}
+        onProgressChange={onProgressChange}
+        autoPlay
         autoPlayInterval={3000}
         renderItem={({ index }) => (
-          // Slide item styled like the attached design
           <View className="relative w-full h-full overflow-hidden rounded-xl">
             <Image src={data[index].image} className="absolute inset-0 w-full h-full" />
-            {/* Dark overlay for better text contrast */}
             <View className="absolute inset-0 bg-black/40" />
-
-            {/* Content */}
             <View className="absolute left-5 right-5 bottom-6 gap-2">
               <Text className="text-white text-xl native:text-3xl font-extrabold">
                 {data[index].title}

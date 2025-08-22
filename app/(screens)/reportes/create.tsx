@@ -53,6 +53,7 @@ export default function Screen() {
   }
 
   const handleCreateReporte = async () => {
+    setLoading(true)
     try {
       if (!token) throw new Error('No authentication token available')
       const response = await fetch(`${API_URL}/reportes`, {
@@ -79,7 +80,7 @@ export default function Screen() {
       setFotoUri(null)
       setLatitud('0')
       setLongitud('0')
-      router.push('/reportes') // Redirect to reportes page
+      router.push('/reportes')
       console.log('Reporte created successfully')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Error creating reporte. Intenta de nuevo.')
@@ -136,12 +137,16 @@ export default function Screen() {
           aria-labelledby="longitudLabel"
           aria-errormessage="longitudError"
         />
-        <Button asChild>
+        <Button
+          disabled={loading || !titulo || !descripcion || !foto || !latitud || !longitud}
+          asChild
+        >
           <Pressable
             onPress={handleCreateReporte}
-            disabled={!titulo || !descripcion || !foto || !latitud || !longitud}
+            className="flex-row items-center justify-center gap-2"
           >
-            <Text>Crear Reporte</Text>
+            {loading && <ActivityIndicator size="small" color="#fff" />}
+            <Text>{loading ? 'Creando Reporte' : 'Crear Reporte'}</Text>
           </Pressable>
         </Button>
       </View>
