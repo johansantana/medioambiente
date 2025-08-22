@@ -1,16 +1,49 @@
-# Starter base
+# MedioAmbiente
 
-A starting point to help you set up your project quickly and use the common components provided by `react-native-reusables`. The idea is to make it easier for you to get started.
+Aplicación móvil construida con Expo + React Native para gestionar reportes y contenidos relacionados con medio ambiente.
 
-## Features
+## Requisitos
 
-- NativeWind v4
-- Dark and light mode
-  - Android Navigation Bar matches mode
-  - Persistent mode
-- Common components
-  - ThemeToggle, Avatar, Button, Card, Progress, Text, Tooltip
+- Node.js (14+)
+- pnpm (recomendado, ya que el repositorio contiene `pnpm-lock.yaml`)
+- Expo CLI (opcional, `pnpm` scripts usan `expo`)
 
-<img src="https://github.com/mrzachnugent/react-native-reusables/assets/63797719/42c94108-38a7-498b-9c70-18640420f1bc"
-     alt="starter-base-template"
-     style="width:270px;" />
+## Instalación
+
+1. Instala dependencias:
+
+```powershell
+pnpm install
+```
+
+2. Inicia la aplicación:
+
+```powershell
+pnpm start
+```
+
+Para ejecutar en Android (dispositivo/emulador):
+
+```powershell
+pnpm android
+```
+
+## Estructura básica
+
+- `app/` - pantallas y rutas de la aplicación
+- `components/` - componentes reutilizables UI
+- `assets/` - imágenes y recursos
+- `android/` - proyecto nativo Android
+
+## Notas
+
+- Usa PNPM para mantener consistencia con el lockfile.
+- Si tienes problemas con dependencias nativas, ejecuta `pnpm install` y luego `pnpm start --clear`.
+
+## Contribuir
+
+Puedes abrir issues o crear PRs para mejoras.
+
+---
+
+Archivo creado automáticamente: README simple en español.
