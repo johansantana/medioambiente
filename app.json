@@ -39,7 +39,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "The app accesses your photos to let you share them with your friends."
+          "photosPermission": "The app accesses your photos."
         }
       ]
     ],
@@ -49,7 +49,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "4d6738d0-7a99-4cfd-92ec-4d61f7c04877"
+        "projectId": "7693c985-79ef-4895-aa23-13ed14d0db0e"
       }
     }
   }
