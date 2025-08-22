@@ -12,6 +12,7 @@ import { MenuButton } from '@/components/MenuButton'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { Drawer } from 'expo-router/drawer'
 import { ShieldCheck } from '@/lib/icons/ShieldCheck'
+import { AuthProvider, useAuth } from '@/context/authContext'
 
 const LIGHT_THEME: Theme = {
   ...DefaultTheme,
@@ -37,67 +38,108 @@ export default function RootLayout() {
   usePlatformSpecificSetup()
   const { isDarkColorScheme, setColorScheme } = useColorScheme()
   setColorScheme('light')
+  const { token } = useAuth()
+
   return (
     <GestureHandlerRootView>
       <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
         <StatusBar style={isDarkColorScheme ? 'light' : 'dark'} />
-        <Drawer
-          screenOptions={{
-            headerTitle: 'Medio Ambiente RD',
-            headerLeft: () => <ShieldCheck className="text-primary ml-4" />,
-            headerRight: () => <MenuButton />
-          }}
-        >
-          <Drawer.Screen name="index" options={{ title: 'Inicio' }} />
-          <Drawer.Screen name="(auth)/login" options={{ title: 'Iniciar Sesión' }} />
-          <Drawer.Screen name="(menu)/noticias/index" options={{ title: 'Noticias Ambientales' }} />
-          <Drawer.Screen name="(menu)/equipo" options={{ title: 'Equipo' }} />
-          <Drawer.Screen name="(menu)/nosotros" options={{ title: 'Sobre nosotros' }} />
-          <Drawer.Screen name="(menu)/acerca" options={{ title: 'Acerca de' }} />
-          <Drawer.Screen name="(menu)/normativas" options={{ title: 'Normativas Ambientales' }} />
-          {/* hidden screen from drawer */}
-          <Drawer.Screen
-            name="(auth)/register"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/videos"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/reportar"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/servicios"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/voluntariado"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/medidas-ambientales"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/area-protegida/index"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/area-protegida/[id]"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(menu)/noticias/[id]"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen
-            name="(screens)/area-protegida/mapa"
-            options={{ drawerItemStyle: { display: 'none' } }}
-          />
-          <Drawer.Screen name="+not-found" options={{ drawerItemStyle: { display: 'none' } }} />
-        </Drawer>
+        <AuthProvider>
+          <Drawer
+            screenOptions={{
+              headerTitle: 'Medio Ambiente RD',
+              headerLeft: () => <ShieldCheck className="text-primary ml-4" />,
+              headerRight: () => <MenuButton />
+            }}
+          >
+            <Drawer.Screen name="index" options={{ title: 'Inicio' }} />
+            <Drawer.Screen
+              name="(auth)/login"
+              options={{
+                title: 'Iniciar Sesión'
+              }}
+            />
+            <Drawer.Screen
+              name="(menu)/noticias/index"
+              options={{ title: 'Noticias Ambientales' }}
+            />
+            <Drawer.Screen name="(menu)/equipo" options={{ title: 'Equipo' }} />
+            <Drawer.Screen name="(menu)/nosotros" options={{ title: 'Sobre nosotros' }} />
+            <Drawer.Screen name="(menu)/acerca" options={{ title: 'Acerca de' }} />
+            <Drawer.Screen
+              name="(menu)/normativas"
+              options={{
+                title: 'Normativas Ambientales'
+              }}
+            />
+            {/* hidden screen from drawer */}
+            <Drawer.Screen
+              name="(auth)/register"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/videos"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/reportar"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/servicios"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/voluntariado"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/medidas-ambientales"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/area-protegida/index"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/area-protegida/[id]"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(menu)/noticias/[id]"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/area-protegida/mapa"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/reportes/index"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/reportes/mapa"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/reportes/create"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(screens)/reportes/[id]"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(auth)/recover-password"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen
+              name="(auth)/change-password"
+              options={{ drawerItemStyle: { display: 'none' } }}
+            />
+            <Drawer.Screen name="+not-found" options={{ drawerItemStyle: { display: 'none' } }} />
+          </Drawer>
+        </AuthProvider>
         <PortalHost />
       </ThemeProvider>
     </GestureHandlerRootView>

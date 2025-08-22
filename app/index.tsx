@@ -74,7 +74,7 @@ export default function Screen() {
           </Text>
         </View>
         <View className="flex flex-row flex-wrap gap-4">
-          <Link href="/reportar" asChild>
+          <Link href="/reportes" asChild>
             <Button>
               <Text>Reportar Daño</Text>
             </Button>

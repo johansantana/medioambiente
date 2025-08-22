@@ -5,7 +5,7 @@ import { Text } from '@/components/ui/text'
 export default function Screen() {
   return (
     <View className="flex-1 p-6">
-      <Text className="text-xl font-semibold">reportar</Text>
+      <Text className="text-xl font-semibold">Mapa de reportes</Text>
     </View>
   )
 }

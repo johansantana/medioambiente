@@ -70,7 +70,10 @@ export default function Screen() {
 
   return (
     <View className="flex-1 p-6">
-      <Text className="text-2xl font-semibold mb-4">Registro de Voluntario</Text>
+      <Text className="text-2xl font-semibold mb-3">Registro de Voluntario</Text>
+      <Text className="mb-4 text-gray-500">
+        Requisitos: ser mayor de 18 años, compromiso y disponibilidad para actividades.
+      </Text>
       {error && <Text className="text-red-500 mb-4">{error}</Text>}
       {success && <Text className="text-green-500 mb-4">{success}</Text>}
       <View className="flex flex-col gap-4">
